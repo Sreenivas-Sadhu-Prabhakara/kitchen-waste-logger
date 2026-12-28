@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Kitchen Waste Logger · Open MSME</title>
+<meta name="description" content="Free offline phone app for cafes, cloud kitchens, canteens and caterers: log each item thrown away with its quantity and reason in seconds, costed at your own prices, with weekly trends and the single biggest leak named.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Kitchen Waste Logger">
+<meta property="og:description" content="Item, quantity, reason: costed at your prices, with weekly trends and the biggest leak named. Offline, on the phone, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">waste logger</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Food service · India + Philippines</div>
+      <h1>Kitchen Waste Logger</h1>
+      <p class="lede">Food thrown away is money a kitchen spends and never sees. This phone app makes logging it a ten-second job &mdash; tap the item, type the quantity, pick the reason &mdash; costs it at your own prices, and shows each week where the money goes, with the single biggest leak named.</p>
+      <div class="who">
+        <span class="pill">Cafes, cloud kitchens, canteens and caterers</span>
+        <span class="pill reg">Offline, on the phone</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>You keep a short list of the <strong>items</strong> you throw away, each with one unit (kg, g, L, ml, portion or pieces) and a <strong>cost per unit</strong>: what you pay for an ingredient, or the recipe cost of one portion of a dish. Then each time something goes in the bin you log it: the item, how much, and <strong>why</strong>: spoilage, overproduction, plate waste, prep and trim, a mistake, or other. There is no default reason, so the breakdown is only ever what someone chose.</p>
+        <p>The app shows the cost before you save. It then ranks <strong>where the money went</strong> for this week, last week or the last 28 days, by item and reason, and names the <strong>single biggest leak</strong> with its share of the costed waste. It compares <strong>this week so far with the same days of last week</strong>, Monday to today, so Wednesday's partial week is never set against a whole one. A week-by-week list shows how many days were actually logged.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Owners and head cooks of small food businesses in India and the Philippines &mdash; a cafe, a cloud kitchen, an office or college canteen, a caterer &mdash; who know waste is costing them but cannot tell spoilage from overproduction from what comes back on plates.</p>
+
+        <h2>Where a waste log can mislead you, and what this one does about it</h2>
+        <ul>
+          <li><strong>Missing is not zero.</strong> An item with no price is logged but left out of every total, and the app says how many entries that is and names the items. A day nobody logged is counted as not logged; a quiet day can be marked &ldquo;nothing wasted&rdquo; so it is not mistaken for a forgotten one. A drop in this week's total next to fewer days logged carries a warning.</li>
+          <li><strong>Grams typed into a kg item.</strong> Each item has one unit, shown on the quantity field. The cost appears before saving. A quantity more than 10 times the largest so far for that item asks first.</li>
+          <li><strong>Prices that change.</strong> Each entry keeps the price it was saved with. When you change an item's price, the app tells you how many past entries are at another price and offers to re-cost them. Each re-cost is added as a correction, and the originals stay in the log.</li>
+          <li><strong>One thing, two names.</strong> &ldquo;Rice&rdquo; and &ldquo;rice.&rdquo; cannot both be items, and look-alikes such as &ldquo;Tomato&rdquo; and &ldquo;Tomatoes&rdquo; are shown when you add one.</li>
+          <li><strong>Numbers.</strong> &ldquo;1,5&rdquo; is refused as a decimal comma, not read as 15. Costs are added exactly and rounded to the paisa or centavo only when shown, so many small amounts are never rounded away.</li>
+        </ul>
+
+        <h2>Worked example (made up)</h2>
+        <p>The canteen, items and prices here are invented to show the arithmetic.</p>
+        <ol class="steps">
+          <li>Items: Rice at &#8377;50/kg, Veg biryani at &#8377;60 a portion (its recipe cost), Coriander with no price yet.</li>
+          <li>Wednesday evening, three entries: 2.5 kg rice, spoilage (2.5 &times; 50 = <strong>&#8377;125</strong>); 10 portions of biryani, overproduction (10 &times; 60 = <strong>&#8377;600</strong>); 0.5 kg coriander, prep and trim (no price).</li>
+          <li>The rice was really 1.5 kg. &ldquo;Correct this entry&rdquo; with the reason &ldquo;typed 2.5 for 1.5&rdquo; adds a new entry at 1.5 &times; 50 = &#8377;75. The &#8377;125 line stays in the log, marked replaced.</li>
+          <li>Trends: costed waste &#8377;75 + &#8377;600 = <strong>&#8377;675</strong>. Biggest leak: <strong>Overproduction: Veg biryani, &#8377;600 (88.8% of costed waste)</strong>. 600 &divide; 675 = 88.88%, rounded down. Next to it: &ldquo;1 entry with no price (Coriander) is left out of every total&rdquo;.</li>
+          <li>Rice turns out to cost &#8377;60/kg, not &#8377;50. Saving the new price asks to re-cost 1 past entry. Yes adds a correction at 1.5 &times; 60 = &#8377;90, and the total becomes &#8377;690.</li>
+        </ol>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. The repository holds the app code only; add the phone platforms you want once, then run on a connected phone or emulator:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/kitchen-waste-logger.git
+cd kitchen-waste-logger
+
+flutter create --platforms=android,ios .   # once
+flutter pub get
+flutter run
+
+flutter test       # numbers, costing, replay, leaks, weeks, every screen
+flutter analyze</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document in the app's own storage on the phone. No account, no server, no sync, no analytics and no network calls. Anyone who can open the app on the phone can read the log. If the stored log is ever damaged, the app refuses to open it as empty, writes nothing over it, and offers to copy it out.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Ten-second entry</h3><p>Tap the item, type the quantity, pick the reason. Recently logged items first. Nothing carries over to the next entry.</p></div>
+        <div class="feat"><h3>Costed at your prices</h3><p>Cost per kg, litre, portion or piece, in rupees or pesos, kept in whole paise or centavos.</p></div>
+        <div class="feat"><h3>Biggest leak</h3><p>Item and reason, ranked by cost, with the share of costed waste. A tie is reported as a tie.</p></div>
+        <div class="feat"><h3>Fair week comparison</h3><p>This week so far against the same weekdays of last week, with the days actually logged.</p></div>
+        <div class="feat"><h3>Append-only</h3><p>No edit, no delete. Corrections and strike-outs are new entries with a reason. Totals are worked out from the entries each time.</p></div>
+        <div class="feat"><h3>Copy out</h3><p>A weekly summary and a CSV of every entry, corrected and struck-out ones marked, to the clipboard.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>Surplus food.</strong> Overproduction that never left the kitchen may still be safe to donate. In India, FSSAI's Save Food Share Food initiative and its Indian Food Sharing Alliance connect kitchens with food recovery organisations, and the Food Safety and Standards (Recovery and Distribution of Surplus Food) Regulations, 2019 set the duties of donors and distributors. The app only points to them; it does not judge whether any food is safe to give. In the Philippines it names no donation rule.</p>
+        <p><strong>What this app does not do.</strong> It holds no prices of its own: every cost is one you typed. It does not weigh anything. It is not an FSSAI or other official record. The log is append-only in the app but <strong>not tamper-evident</strong>, and there is <strong>no backup and no sync</strong>; copy the CSV out now and then. The CSV is this app's own layout.</p>
+        <p>Related Open MSME tools: Recipe Costing &amp; Plate Pricing (to work out a dish's cost per portion), FIFO/FEFO Batch &amp; Expiry Inventory (against spoilage) and Par-Level Reorder &amp; Supplier Order Pad (against over-buying), all on the <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME hub</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
