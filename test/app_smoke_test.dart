@@ -196,7 +196,11 @@ Future<void> walkEveryScreen(WidgetTester tester, double scale) async {
     findsWidgets,
   );
   await reveal(tester, find.text('Not ranked: no price'));
-  await reveal(tester, find.textContaining('This week so far (Mon–Wed): ₹675'));
+  // Everything was logged today, which is not compared until it is over.
+  await reveal(
+    tester,
+    find.textContaining('No costed waste this week (Mon–Tue)'),
+  );
   await tapText(tester, 'This week');
   await tapText(tester, 'Last week');
   expect(find.textContaining('Nothing logged in this period'), findsOneWidget);
@@ -254,6 +258,26 @@ void main() {
     await tapText(tester, 'Mark nothing wasted');
     expect(store.log.entries.single.kind, EntryKind.nothingWasted);
     expect(find.text('Nothing wasted'), findsOneWidget);
+  });
+
+  testWidgets('a quantity with junk in it is refused, not filtered', (
+    tester,
+  ) async {
+    // The field used to drop characters: "1/2" kg became 12 kg (₹600).
+    final store = await pumpApp(tester, 1.0);
+    await store.saveItem(name: 'Rice', unit: Unit.kg, priceMinor: 5000);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Log');
+    await tapText(tester, 'Rice (kg)');
+    for (final junk in ['1/2', '-2', '2.5kg']) {
+      await fill(tester, 'Quantity in kg', junk);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('"$junk" is not a number'), findsOneWidget);
+      expect(find.textContaining('= ₹'), findsNothing);
+    }
+    await tapText(tester, 'Spoilage');
+    await tapText(tester, 'Save to the log');
+    expect(store.log.entries, isEmpty);
   });
 
   testWidgets('a damaged log is shown as damaged and blocks entry', (

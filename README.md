@@ -45,7 +45,9 @@ MSME-106). Explainer site: [docs/index.html](docs/index.html).
   - Costed waste by item and reason, dearest first, with each one's share.
   - The biggest leak, named with its share of costed waste. A tie is reported as a tie.
   - By reason.
-  - This week so far against the **same weekdays** of last week (Monday to today).
+  - This week's full days so far against the **same weekdays** of last week (Monday to
+    yesterday). Today is left out until it is over, so half a day is never set against a
+    whole one; on a Monday there is nothing to compare yet.
   - Week by week, Monday to Sunday, with days logged out of days elapsed.
 - **Cautions that travel with every total.** Uncosted entries are counted and named, and
   left out of totals and rankings. Days with nothing logged are counted. A week-on-week drop
@@ -107,9 +109,9 @@ other dependency.
   seal. Anyone with access to the phone's app storage could alter the file.
 - **No backup and no sync.** The log is on one phone. Anyone who can open the app on that
   phone can read it, and the app sends nothing anywhere. Copy the CSV out as your copy.
-- **Damaged storage.** A stored log that is empty, cut off or unreadable is not opened as
-  empty. It is kept untouched, can be copied out, and nothing is written until you choose
-  to start again.
+- **Damaged storage.** A stored log that is empty, cut off, unreadable, or holds a negative
+  quantity or price is not opened as empty or partly read. It is kept untouched, can be
+  copied out, and nothing is written until you choose to start again.
 - **Food cost percentage.** It does not compute waste as a percentage of food purchases.
   For dish costs per portion, use Recipe Costing & Plate Pricing (Open MSME).
 

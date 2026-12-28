@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kitchen_waste_logger/domain/analysis.dart';
 import 'package:kitchen_waste_logger/domain/dates.dart';
@@ -109,19 +111,42 @@ void main() {
   });
 
   group('this week against the same days last week', () {
-    test('compares Mon–Wed with Mon–Wed, not with a whole week', () {
+    test('compares full days Mon–Tue with Mon–Tue, not with a whole week', () {
       final c = WeekComparison.of(sampleLog(), today);
-      // ₹290 against ₹1,109: (1109-290)/1109 = 73.85% -> 73.8%.
+      // Wednesday is today, so not yet compared. ₹240 + ₹50 = ₹290 against
+      // ₹600 + ₹125 + ₹84 = ₹809: (809-290)/809 = 64.15% -> 64.1%.
       expect(
         c.headline,
-        'This week so far (Mon–Wed): ₹290, down 73.8% on the same days '
-        'last week (₹1,109).',
+        'This week, full days (Mon–Tue): ₹290, down 64.1% on the same days '
+        'last week (₹809).',
       );
-      expect(c.lastWeek.to, '2026-12-23');
+      expect(c.thisWeek.to, '2026-12-29');
+      expect(c.lastWeek.to, '2026-12-22');
+      expect(c.cautions, isEmpty); // Wednesday's unpriced coriander waits.
+    });
+
+    test('half of today is never set against all of that day last week', () {
+      // Tue 29 Dec at 11 am: Monday ₹100 on both weeks, last Tuesday ₹500,
+      // and only breakfast's milk (₹84) logged today. Comparing today read
+      // "₹184, down 69.3% on ₹600" with no caution.
+      final log = WasteLog(
+        items: const [rice, milk],
+        entries: [
+          waste(rice, '2026-12-21', 2000, Reason.overproduction),
+          waste(rice, '2026-12-22', 10000, Reason.overproduction),
+          waste(rice, '2026-12-28', 2000, Reason.overproduction),
+          waste(milk, '2026-12-29', 1500, Reason.spoilage),
+        ],
+      );
+      final c = WeekComparison.of(log, '2026-12-29');
       expect(
-        c.cautions.single,
-        contains('no price are left out of both totals: 1 this week, 0'),
+        c.headline,
+        'This week, full days (Mon): ₹100, the same as the same days last '
+        'week (₹100).',
       );
+      final monday = WeekComparison.of(log, '2026-12-28');
+      expect(monday.headline, startsWith('No full day this week yet'));
+      expect(monday.thisWeek.costed, isEmpty);
     });
 
     test('fewer days logged this week is flagged next to a drop', () {
@@ -133,7 +158,7 @@ void main() {
       expect(c.headline, contains('down'));
       expect(
         c.cautions.first,
-        contains('Fewer days logged this week (2 of 3)'),
+        contains('Fewer days logged this week (1 of 2)'),
       );
     });
 
@@ -255,6 +280,31 @@ void main() {
       expect(() => WasteLog.fromJson(cut), throwsFormatException);
       expect(() => WasteLog.fromJson([]), throwsFormatException);
     });
+
+    test('a stored negative quantity or price is refused, not subtracted', () {
+      // -10 portions of biryani loaded and turned ₹1,399 into ₹199.
+      Map<String, Object?> damaged(String key, int value) {
+        final j = jsonDecode(jsonEncode(sampleLog().toJson())) as Map;
+        ((j['entries'] as List).first as Map)[key] = value;
+        return j.cast<String, Object?>();
+      }
+
+      expect(
+        () => WasteLog.fromJson(damaged('qty', -10000)),
+        throwsFormatException,
+      );
+      expect(() => WasteLog.fromJson(damaged('qty', 0)), throwsFormatException);
+      expect(
+        () => WasteLog.fromJson(damaged('price', -6000)),
+        throwsFormatException,
+      );
+      final item = jsonDecode(jsonEncode(sampleLog().toJson())) as Map;
+      ((item['items'] as List).first as Map)['price'] = -5000;
+      expect(
+        () => WasteLog.fromJson(item.cast<String, Object?>()),
+        throwsFormatException,
+      );
+    });
   });
 
   group('export', () {
@@ -294,7 +344,7 @@ void main() {
 
     test('summary text carries the cautions with the totals', () {
       final t = summaryText(sampleLog(), today);
-      expect(t, contains('down 73.8%'));
+      expect(t, contains('down 64.1%'));
       expect(t, contains('Costed waste: ₹1,399'));
       expect(t, contains('! 1 entry with no price (Coriander)'));
       expect(

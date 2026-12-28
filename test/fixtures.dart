@@ -65,7 +65,7 @@ Entry nothing(String date) => Entry(
 ///   Mon 21  Rice 2.5 kg, spoilage                    2.5 × ₹50 = ₹125
 ///   Tue 22  Milk 1.5 L, spoilage                     1.5 × ₹56 = ₹84
 ///   Wed 23  Veg biryani 5 portions, plate waste      5 × ₹60   = ₹300
-/// This week so far (Mon 28 – Wed 30, costed ₹290):
+/// This week so far (Mon 28 – Wed 30; full days Mon–Tue costed ₹290):
 ///   Mon 28  Veg biryani 4 portions, overproduction   4 × ₹60   = ₹240
 ///   Tue 29  Rice 1 kg, spoilage                      1 × ₹50   = ₹50
 ///   Wed 30  Coriander 0.5 kg, prep & trim            no price

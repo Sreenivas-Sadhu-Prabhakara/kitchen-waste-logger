@@ -85,7 +85,7 @@ class Item {
     id: j['id'] as String,
     name: j['name'] as String,
     unit: Unit.fromName(j['unit']),
-    priceMinor: (j['price'] as int?),
+    priceMinor: _price(j['price'] as int?),
   );
 }
 
@@ -179,6 +179,10 @@ class Entry {
       orElse: () => throw FormatException('unknown entry kind ${j['kind']}'),
     );
     final waste = kind == EntryKind.waste;
+    // A stored negative quantity would quietly subtract from every total.
+    if (waste && (j['qty'] as int) <= 0) {
+      throw FormatException('entry ${j['id']} has quantity ${j['qty']}');
+    }
     return Entry(
       id: j['id'] as String,
       kind: kind,
@@ -190,12 +194,16 @@ class Entry {
       itemName: waste ? j['itemName'] as String : '',
       unit: waste ? Unit.fromName(j['unit']) : null,
       qtyMilli: waste ? j['qty'] as int : 0,
-      priceMinor: waste ? j['price'] as int? : null,
+      priceMinor: waste ? _price(j['price'] as int?) : null,
       reason: waste ? Reason.fromName(j['reason']) : null,
       note: j['note'] as String? ?? '',
     );
   }
 }
+
+int? _price(int? minor) => minor == null || minor >= 0
+    ? minor
+    : throw FormatException('negative price $minor');
 
 class WasteLog {
   const WasteLog({

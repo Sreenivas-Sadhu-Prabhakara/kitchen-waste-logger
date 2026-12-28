@@ -129,8 +129,9 @@ class _TrendsTabState extends State<TrendsTab> {
           tone: cmp.cautions.isEmpty ? Tone.info : Tone.warn,
           title: cmp.headline,
           lines: [
-            'Same weekdays compared, Monday to today, so a week in progress '
-                'is never set against a whole one.',
+            'Full days only, Monday to yesterday, against the same days last '
+                'week. Today counts from tomorrow, so half a day is never set '
+                'against a whole one.',
             ...cmp.cautions,
           ],
         ),

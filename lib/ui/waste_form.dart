@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../domain/model.dart';
 import '../domain/money.dart';
@@ -209,9 +208,8 @@ class _WasteFormState extends State<WasteForm> {
         TextField(
           controller: _qty,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-          ],
+          // No character filter: it turned "1/2" into 12 and "-2" into 2
+          // without a word. parseDecimal refuses them and says why.
           decoration: InputDecoration(
             labelText: item == null
                 ? 'Quantity'

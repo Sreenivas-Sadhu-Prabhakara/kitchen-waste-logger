@@ -222,24 +222,31 @@ LeakVerdict biggestLeak(Summary s, WasteLog log) {
   );
 }
 
-/// This week so far against the same days of last week.
+/// This week's full days so far (Monday to yesterday) against the same days
+/// of last week. Today is left out until it is over: half of today set
+/// against all of the same day last week read as a fall in waste.
 class WeekComparison {
   WeekComparison._(this.thisWeek, this.lastWeek, this.headline, this.cautions);
 
   factory WeekComparison.of(WasteLog log, String today) {
     final start = weekStart(today);
-    final now = Summary.of(log, start, today, today);
-    final before = Summary.of(
-      log,
-      addDays(start, -7),
-      addDays(today, -7),
-      today,
-    );
+    final end = addDays(today, -1);
+    final now = Summary.of(log, start, end, today);
+    final before = Summary.of(log, addDays(start, -7), addDays(end, -7), today);
+    if (start == today) {
+      return WeekComparison._(
+        now,
+        before,
+        'No full day this week yet: Monday is not over. From tomorrow, '
+        'each full day is compared with the same day last week.',
+        const [],
+      );
+    }
     final c = log.currency;
-    final span = start == today
-        ? shortDate(today).substring(0, 3)
+    final span = start == end
+        ? shortDate(end).substring(0, 3)
         : '${shortDate(start).substring(0, 3)}–'
-              '${shortDate(today).substring(0, 3)}';
+              '${shortDate(end).substring(0, 3)}';
     final cautions = <String>[];
     if (now.daysLogged < before.daysLogged) {
       cautions.add(
@@ -262,7 +269,7 @@ class WeekComparison {
     if (before.costed.isEmpty) {
       headline = now.costed.isEmpty
           ? 'No costed waste this week ($span) or on the same days last week.'
-          : 'This week so far ($span): ${formatCost(a, c)}. Nothing costed '
+          : 'This week, full days ($span): ${formatCost(a, c)}. Nothing costed '
                 'on the same days last week to compare with.';
     } else {
       final pct = formatTenthsPercent(shareTenths((a - b).abs(), b)!);
@@ -270,7 +277,7 @@ class WeekComparison {
           ? 'the same as'
           : (a < b ? 'down $pct on' : 'up $pct on');
       headline =
-          'This week so far ($span): ${formatCost(a, c)}, $dir the same '
+          'This week, full days ($span): ${formatCost(a, c)}, $dir the same '
           'days last week (${formatCost(b, c)}).';
     }
     return WeekComparison._(now, before, headline, cautions);
